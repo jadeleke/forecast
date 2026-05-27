@@ -1,0 +1,11 @@
+INFO:     127.0.0.1:57152 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57154 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57166 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57156 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57164 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57150 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57160 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57168 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57162 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57158 - "POST /forecast HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57170 - "POST /forecast HTTP/1.1" 200 OK

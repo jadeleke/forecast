@@ -1,0 +1,30 @@
+
+> deriv-boom1000-signal-frontend@0.1.0 dev
+> vite --host 0.0.0.0 --port 5173
+
+
+  [32m[1mVITE[22m v5.4.21[39m  [2mready in [0m[1m327[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+  [32m➜[39m  [1mNetwork[22m: [36mhttp://10.231.144.75:[1m5173[22m/[39m
+[2m1:27:43 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/services/api.ts[22m
+[2m1:27:43 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/SignalCard.tsx[22m
+[2m1:27:43 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/Dashboard.tsx[22m
+[2m1:27:43 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:28:02 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/services/api.ts[22m
+[2m1:39:30 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/MarketChart.tsx[22m
+[2m1:39:36 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:42:41 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/BacktestPage.tsx[22m
+[2m1:42:47 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m1:42:47 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/services/api.ts[22m
+[2m1:48:13 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/SignalCard.tsx[22m
+[2m2:11:26 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/Dashboard.tsx[22m
+[2m2:11:26 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/components/SignalCard.tsx[22m
+[2m2:11:26 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m
+[2m2:16:25 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/Dashboard.tsx[22m
+[2m2:16:25 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/services/api.ts[22m
+[2m2:20:01 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/services/api.ts[22m
+[2m2:20:01 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/BacktestPage.tsx[22m
+[2m2:20:01 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/ModelPage.tsx[22m
+[2m2:20:01 AM[22m [36m[1m[vite][22m[39m [32mpage reload [39m[2msrc/pages/LogsPage.tsx[22m
+[2m2:20:20 AM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/styles.css[22m

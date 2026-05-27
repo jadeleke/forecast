@@ -1,0 +1,27 @@
+{
+  "name": "BOOM1000 Signal Alert",
+  "nodes": [
+    {
+      "parameters": { "url": "http://backend:4000/signal/latest", "responseFormat": "json" },
+      "name": "Get Latest Signal",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [300, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [{ "value1": "={{$json.recommended_action}}", "operation": "notEqual", "value2": "wait" }],
+          "number": [{ "value1": "={{Math.max($json.buy_probability, $json.sell_probability)}}", "operation": "largerEqual", "value2": 80 }]
+        }
+      },
+      "name": "Strong BUY or SELL",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [540, 300]
+    }
+  ],
+  "connections": {
+    "Get Latest Signal": { "main": [[{ "node": "Strong BUY or SELL", "type": "main", "index": 0 }]] }
+  }
+}

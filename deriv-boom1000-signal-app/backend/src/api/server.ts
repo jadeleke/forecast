@@ -35,6 +35,9 @@ let analysisTimer: NodeJS.Timeout | undefined;
 
 await registerRoutes(app, state, { store, mlClient });
 
+await app.listen({ host: config.api.host, port: config.api.port });
+state.log("info", "API server listening", { host: config.api.host, port: config.api.port });
+
 if (config.deriv.enableLive) {
   const deriv = new DerivWebSocketClient(config.deriv.endpoint, config.deriv.symbol, logger);
   state.log("info", "Starting live Deriv subscription", { symbol: config.deriv.symbol });
@@ -72,6 +75,9 @@ if (config.deriv.enableLive) {
   });
   deriv.on("status", (status) => logger.info({ status }, "Deriv connection status"));
   deriv.on("status", (status) => state.log("info", "Deriv connection status", { status }));
+  deriv.on("error", (error) => {
+    state.log("error", "Deriv WebSocket error", { message: error instanceof Error ? error.message : String(error) });
+  });
   deriv.connect();
   analysisTimer = setInterval(() => {
     void analyzeAndPublish();
@@ -82,8 +88,6 @@ if (config.deriv.enableLive) {
 } else {
   logger.warn("ENABLE_LIVE_DERIV=false; API is running without live market subscription");
 }
-
-await app.listen({ host: config.api.host, port: config.api.port });
 
 async function analyzeAndPublish(): Promise<void> {
   if (analysisInFlight) return;

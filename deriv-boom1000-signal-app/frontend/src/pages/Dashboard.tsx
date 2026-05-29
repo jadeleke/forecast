@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getLatestSignal, getMarketState, getSignalHistory, type MarketState, type TradingSignal } from "../services/api";
 import { MarketChart } from "../components/MarketChart";
 import { SignalCard } from "../components/SignalCard";
+import { saveSignalSnapshot } from "../services/supabase";
 
 const MARKET_REFRESH_MS = 3000;
 
@@ -18,6 +19,7 @@ export function Dashboard() {
         setMarket(nextMarket);
         setSignal(nextSignal);
         setHistory(nextHistory);
+        void saveSignalSnapshot(nextSignal);
       }
     };
 

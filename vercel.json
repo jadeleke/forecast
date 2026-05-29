@@ -1,0 +1,11 @@
+{
+  "installCommand": "cd deriv-boom1000-signal-app/frontend && npm ci",
+  "buildCommand": "cd deriv-boom1000-signal-app/frontend && npm run build",
+  "outputDirectory": "deriv-boom1000-signal-app/frontend/dist",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

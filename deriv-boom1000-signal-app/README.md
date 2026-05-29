@@ -137,6 +137,30 @@ cp .env.example .env
 docker compose up
 ```
 
+## Vercel
+
+Vercel should host the React dashboard only. Keep the backend Deriv WebSocket service and optional ML service on a persistent host such as Railway, Render, Fly.io, or a VPS.
+
+If deploying from the repository root, the included root `vercel.json` builds `deriv-boom1000-signal-app/frontend`. If you configure Vercel manually, use:
+
+- Root Directory: `deriv-boom1000-signal-app/frontend`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+
+Set these Vercel environment variables:
+
+```bash
+VITE_API_BASE_URL=https://your-backend-host
+VITE_SUPABASE_URL=https://unwwxpovznnbdfkbcwph.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
+```
+
+The app also accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, but `VITE_*` is the native Vite convention.
+
+## Supabase
+
+Run `supabase/signal_snapshots.sql` in the Supabase SQL editor to create the optional `signal_snapshots` table. The frontend will attempt to save latest signal snapshots when Supabase env vars are present. If the table is missing or RLS blocks inserts, the dashboard continues to work and logs a warning in the browser console.
+
 ## Safety
 
 - Signal-only mode first

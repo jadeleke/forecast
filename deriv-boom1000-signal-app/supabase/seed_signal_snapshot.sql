@@ -1,0 +1,33 @@
+insert into public.signal_snapshots (
+  symbol,
+  recommended_action,
+  buy_probability,
+  sell_probability,
+  confidence_level,
+  higher_timeframe_bias_12h,
+  main_bias_4h,
+  entry_timeframe_30m,
+  suggested_trade_window,
+  entry_reason,
+  invalid_if,
+  risk_notes,
+  paper_trading_only,
+  source_created_at,
+  raw_signal
+) values (
+  'BOOM1000',
+  'wait',
+  42,
+  38,
+  'low',
+  'neutral',
+  'neutral',
+  'no_trade',
+  'wait for 30m confirmation',
+  '["No strong confluence yet", "Defaulting to wait"]'::jsonb,
+  '["Signal invalid if market structure changes"]'::jsonb,
+  '["Signal-only mode", "Not financial advice"]'::jsonb,
+  true,
+  '2026-05-29 00:00:00'::timestamptz,
+  '{"symbol":"BOOM1000","recommended_action":"wait","buy_probability":42,"sell_probability":38,"confidence_level":"low","paper_trading_only":true}'::jsonb
+) on conflict (symbol, source_created_at) do nothing;

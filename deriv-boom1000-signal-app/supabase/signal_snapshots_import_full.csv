@@ -1,0 +1,2 @@
+id,symbol,recommended_action,buy_probability,sell_probability,confidence_level,higher_timeframe_bias_12h,main_bias_4h,entry_timeframe_30m,suggested_trade_window,entry_reason,invalid_if,risk_notes,paper_trading_only,source_created_at,raw_signal,inserted_at
+11111111-1111-4111-8111-111111111111,BOOM1000,wait,42,38,low,neutral,neutral,no_trade,wait for 30m confirmation,[],[],[],true,2026-05-29 00:00:00,{},2026-05-29 00:00:00

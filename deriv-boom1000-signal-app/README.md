@@ -161,6 +161,8 @@ The app also accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLIS
 
 Run `supabase/signal_snapshots.sql` in the Supabase SQL editor to create the optional `signal_snapshots` table. The frontend will attempt to save latest signal snapshots when Supabase env vars are present. If the table is missing or RLS blocks inserts, the dashboard continues to work and logs a warning in the browser console.
 
+For a sample row, prefer running `supabase/seed_signal_snapshot.sql` in the SQL editor. If using the Supabase CSV import UI, first run `supabase/relax_signal_snapshots_defaults.sql`, then import `supabase/signal_snapshots_import_minimal.csv`. `signal_snapshots_schema.csv` is documentation only and cannot be imported into the table.
+
 ## Safety
 
 - Signal-only mode first

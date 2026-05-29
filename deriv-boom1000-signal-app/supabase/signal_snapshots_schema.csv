@@ -1,0 +1,22 @@
+section,name,type,nullable,default_value,constraint_or_policy
+column,id,uuid,no,gen_random_uuid(),primary key
+column,symbol,text,no,,unique with source_created_at
+column,recommended_action,text,no,,"check: buy/sell/wait"
+column,buy_probability,numeric,no,,
+column,sell_probability,numeric,no,,
+column,confidence_level,text,no,,
+column,higher_timeframe_bias_12h,text,yes,,
+column,main_bias_4h,text,yes,,
+column,entry_timeframe_30m,text,yes,,
+column,suggested_trade_window,text,yes,,
+column,entry_reason,jsonb,no,'[]'::jsonb,
+column,invalid_if,jsonb,no,'[]'::jsonb,
+column,risk_notes,jsonb,no,'[]'::jsonb,
+column,paper_trading_only,boolean,no,true,
+column,source_created_at,timestamptz,no,,unique with symbol
+column,raw_signal,jsonb,no,,
+column,inserted_at,timestamptz,no,now(),
+table_constraint,signal_snapshots_unique_symbol_source_created_at,unique,no,,"unique (symbol, source_created_at)"
+rls,signal_snapshots,enabled,no,,"row level security enabled"
+policy,signal snapshots are readable,select,no,,"to anon using (true)"
+policy,signal snapshots can be inserted by the app,insert,no,,"to anon with check (paper_trading_only = true)"

@@ -13,20 +13,26 @@ create table if not exists public.signal_snapshots (
   invalid_if jsonb not null default '[]'::jsonb,
   risk_notes jsonb not null default '[]'::jsonb,
   paper_trading_only boolean not null default true,
-  source_created_at timestamptz not null,
-  raw_signal jsonb not null,
+  source_created_at timestamptz not null default now(),
+  raw_signal jsonb not null default '{}'::jsonb,
   inserted_at timestamptz not null default now(),
   unique (symbol, source_created_at)
 );
 
+alter table public.signal_snapshots
+  alter column source_created_at set default now(),
+  alter column raw_signal set default '{}'::jsonb;
+
 alter table public.signal_snapshots enable row level security;
 
+drop policy if exists "signal snapshots are readable" on public.signal_snapshots;
 create policy "signal snapshots are readable"
 on public.signal_snapshots
 for select
 to anon
 using (true);
 
+drop policy if exists "signal snapshots can be inserted by the app" on public.signal_snapshots;
 create policy "signal snapshots can be inserted by the app"
 on public.signal_snapshots
 for insert

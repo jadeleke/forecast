@@ -28,6 +28,7 @@ h1, h2 { margin: 4px 0 0; letter-spacing: 0; }
 .signal-meta span { background: #0f172a; border: 1px solid #253044; border-radius: 999px; padding: 5px 8px; }
 .inline-note, .warning { display: flex; gap: 8px; align-items: flex-start; color: #cbd5e1; margin-top: 12px; }
 .warning { color: #fbbf24; }
+.warning-box { margin-top: 14px; border: 1px solid #f59e0b; background: #2a1d08; color: #fde68a; border-radius: 6px; padding: 12px; overflow-wrap: anywhere; }
 .reasons { padding-left: 18px; color: #d1d5db; }
 .page { margin: 18px; }
 .history { margin-top: 16px; }

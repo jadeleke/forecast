@@ -4,7 +4,7 @@
   "outputDirectory": "deriv-boom1000-signal-app/frontend/dist",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|favicon.ico|robots.txt).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getLatestSignal, getMarketState, getSignalHistory, type MarketState, type TradingSignal } from "../services/api";
+import { API_BASE, getLatestSignal, getMarketState, getSignalHistory, type MarketState, type TradingSignal } from "../services/api";
 import { MarketChart } from "../components/MarketChart";
 import { SignalCard } from "../components/SignalCard";
 import { saveSignalSnapshot } from "../services/supabase";
@@ -10,16 +10,24 @@ export function Dashboard() {
   const [market, setMarket] = useState<MarketState | null>(null);
   const [signal, setSignal] = useState<TradingSignal | null>(null);
   const [history, setHistory] = useState<TradingSignal[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      const [nextMarket, nextSignal, nextHistory] = await Promise.all([getMarketState(), getLatestSignal(), getSignalHistory()]);
-      if (!cancelled) {
-        setMarket(nextMarket);
-        setSignal(nextSignal);
-        setHistory(nextHistory);
-        void saveSignalSnapshot(nextSignal);
+      try {
+        const [nextMarket, nextSignal, nextHistory] = await Promise.all([getMarketState(), getLatestSignal(), getSignalHistory()]);
+        if (!cancelled) {
+          setError(null);
+          setMarket(nextMarket);
+          setSignal(nextSignal);
+          setHistory(nextHistory);
+          void saveSignalSnapshot(nextSignal);
+        }
+      } catch (nextError) {
+        if (!cancelled) {
+          setError(nextError instanceof Error ? nextError.message : "Unable to load backend data");
+        }
       }
     };
 
@@ -40,6 +48,11 @@ export function Dashboard() {
           <div><span className="label">BOOM1000 live price</span><h1>{market?.lastPrice?.toFixed(2) ?? "Waiting for live ticks"}</h1></div>
           <div className="trend-row">{Object.entries(market?.trend ?? {}).map(([tf, trend]) => <span key={tf}>{tf}: {trend}</span>)}</div>
         </div>
+        {error && (
+          <div className="warning-box">
+            Backend unavailable at {API_BASE}. Set `VITE_API_BASE_URL` in Vercel to your hosted backend URL. Details: {error}
+          </div>
+        )}
         <MarketChart candles={candles} />
         <section className="zone-grid">
           {[...(market?.supportResistance ?? []), ...(market?.demandSupply ?? [])].slice(0, 8).map((zone) => (

@@ -1,4 +1,6 @@
-export const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000";
+const DEFAULT_API_BASE = import.meta.env.PROD ? "https://forecast-wq28.onrender.com" : "http://localhost:4000";
+
+export const API_BASE = import.meta.env.VITE_API_BASE_URL ?? DEFAULT_API_BASE;
 
 export async function getLatestSignal(): Promise<TradingSignal | null> {
   return getJson("/signal/latest");

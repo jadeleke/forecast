@@ -150,7 +150,7 @@ If deploying from the repository root, the included root `vercel.json` builds `d
 Set these Vercel environment variables:
 
 ```bash
-VITE_API_BASE_URL=https://your-backend-host
+VITE_API_BASE_URL=https://forecast-wq28.onrender.com
 VITE_SUPABASE_URL=https://unwwxpovznnbdfkbcwph.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
 ```
@@ -188,7 +188,7 @@ The Docker image also sets safe production defaults for the required backend var
 After Render gives you a backend URL, set Vercel:
 
 ```bash
-VITE_API_BASE_URL=https://your-render-service.onrender.com
+VITE_API_BASE_URL=https://forecast-wq28.onrender.com
 ```
 
 ## Supabase

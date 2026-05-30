@@ -183,6 +183,8 @@ ML_REFRESH_MS=30000
 MAX_RISK_PER_TRADE_PERCENT=1
 ```
 
+The Docker image also sets safe production defaults for the required backend variables. Render environment variables still override those defaults when set in the dashboard.
+
 After Render gives you a backend URL, set Vercel:
 
 ```bash

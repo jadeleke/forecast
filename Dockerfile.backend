@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+WORKDIR /app/backend
+
+COPY deriv-boom1000-signal-app/backend/package*.json ./
+RUN npm ci
+
+COPY deriv-boom1000-signal-app/backend ./
+
+RUN npm run build
+
+ENV NODE_ENV=production
+ENV BACKEND_HOST=0.0.0.0
+
+EXPOSE 4000
+
+CMD ["npm", "run", "start"]

@@ -157,6 +157,38 @@ VITE_SUPABASE_PUBLISHABLE_KEY=your_publishable_key
 
 The app also accepts `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, but `VITE_*` is the native Vite convention.
 
+## Render Backend
+
+For Render, do not set the root directory to `/backend`; this repository is a monorepo and the backend is under `deriv-boom1000-signal-app/backend`.
+
+Use either the included `render.yaml` blueprint, or configure the service manually:
+
+- Runtime: Docker
+- Root Directory: leave blank
+- Dockerfile Path: `./Dockerfile.backend`
+- Health/API check: `https://your-render-service.onrender.com/api/market-state`
+
+Required environment variables:
+
+```bash
+DERIV_WS_ENDPOINT=wss://api.derivws.com/trading/v1/options/ws/public
+DERIV_SYMBOL=BOOM1000
+BACKEND_HOST=0.0.0.0
+BACKEND_PORT=4000
+DATABASE_PATH=/tmp/boom1000.sqlite
+ENABLE_LIVE_DERIV=true
+ML_SERVICE_ENABLED=false
+ANALYSIS_REFRESH_MS=30000
+ML_REFRESH_MS=30000
+MAX_RISK_PER_TRADE_PERCENT=1
+```
+
+After Render gives you a backend URL, set Vercel:
+
+```bash
+VITE_API_BASE_URL=https://your-render-service.onrender.com
+```
+
 ## Supabase
 
 Run `supabase/signal_snapshots.sql` in the Supabase SQL editor to create the optional `signal_snapshots` table. The frontend will attempt to save latest signal snapshots when Supabase env vars are present. If the table is missing or RLS blocks inserts, the dashboard continues to work and logs a warning in the browser console.

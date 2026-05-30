@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: forecast-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.backend
+    envVars:
+      - key: DERIV_WS_ENDPOINT
+        value: wss://api.derivws.com/trading/v1/options/ws/public
+      - key: DERIV_SYMBOL
+        value: BOOM1000
+      - key: BACKEND_HOST
+        value: 0.0.0.0
+      - key: BACKEND_PORT
+        value: 4000
+      - key: DATABASE_PATH
+        value: /tmp/boom1000.sqlite
+      - key: ENABLE_LIVE_DERIV
+        value: true
+      - key: ML_SERVICE_ENABLED
+        value: false
+      - key: ANALYSIS_REFRESH_MS
+        value: 30000
+      - key: ML_REFRESH_MS
+        value: 30000
+      - key: MAX_RISK_PER_TRADE_PERCENT
+        value: 1

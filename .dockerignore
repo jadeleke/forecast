@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/*.log
+**/*.sqlite
+**/*.sqlite-*
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.venv
+**/venv
+deriv-boom1000-signal-app/data
+deriv-boom1000-signal-app/backend/data
+deriv-boom1000-signal-app/ml-service/data
+deriv-boom1000-signal-app/ml-service/models
